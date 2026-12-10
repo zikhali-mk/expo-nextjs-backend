@@ -62,6 +62,66 @@ maximumFractionDigits: 2,
 });
 };
 
+const markets = [
+  {
+    name: "Gold vs US Dollar",
+    symbol: "GOLD",
+    description: "Precious Metal",
+    logo: "/business.png",
+  },
+  {
+    name: "EURUSD",
+    symbol: "EU",
+    description: "EURO vs US Dollar",
+    logo: "/euro.png",
+  },
+  {
+    name: "GBPUSD",
+    symbol: "GU",
+    description: "Britain Pound vs US Dollar",
+    logo: "/pound.png",
+  },
+  {
+    name: "US100",
+    symbol: "WS",
+    description: "Wall Street Index",
+    logo: "/wallstreet.png",
+  },
+  {
+    name: "BTCUSD",
+    symbol: "Bitcoin",
+    description: "Bitcoin vs USD",
+    logo: "/currency.png",
+  },
+];
+
+const dashboardLinks = [
+  {
+    name: "Dashboard",
+    description: "Trading overview and statistics",
+    logo: "/data(1).png",
+    href: "/dashboard",
+  },
+  {
+    name: "Trade Journal",
+    description: "Review and manage your trades",
+    logo: "/journal.png",
+    href: "/journal",
+  },
+  {
+    name: "Trades",
+    description: "View and manage your trades",
+    logo: "/stock-market.png",
+    href: "/Trades",
+  },
+  {
+    name: "AI Assistant",
+    description: "AI-powered market analysis",
+    logo: "/ai.png",
+    href: "/ai",
+  },
+];
+
 return ( <main className="relative h-screen w-full overflow-hidden">
 {/* Background Video */} <video
      className="absolute inset-0 h-full w-full object-cover"
@@ -212,75 +272,51 @@ Your browser does not support the video tag. </video>
     {/* Bottom Section */}
     <div className="mt-1 flex h-full w-full justify-between gap-3 rounded-2xl   p-3 pt-1">
       {/* Markets */}
-      <div className="flex w-1/5 flex-col justify-between rounded-xl border border-gray-800 bg-black/30 p-2 ">
-        <div className="mb-2 flex items-center gap-2 px-2">
-          <CandlestickChart size={16} className="text-[#72fc65]" />
+      
+<div className="flex w-1/5 flex-col gap-2 rounded-xl border border-gray-800 bg-black/30 p-2">
 
-          <span className="text-xs font-bold uppercase tracking-widest text-gray-400">
-            Markets
-          </span>
+  {/* Header */}
+  <div className="flex items-center gap-2 px-2 py-1">
+    <CandlestickChart size={16} className="text-[#72fc65]" />
+    <span className="text-[14px] font-bold uppercase tracking-widest text-gray-400">
+      Markets
+    </span>
+  </div>
+
+  {/* Market List */}
+  <div className="flex flex-col gap-2">
+    {markets.map((market) => (
+      <div
+        key={market.symbol}
+        className="group flex h-[78px] items-center gap-3 rounded-xl border border-gray-800 bg-gradient-to-r from-[#06000e] to-[#100124] px-3 transition-all duration-300 hover:translate-x-1 hover:border-[#72fc6580]"
+      >
+        {/* Logo */}
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-gray-800 bg-black/40">
+          <img
+            src={market.logo}
+            alt={market.symbol}
+            className="h-8 w-8 object-contain"
+          />
         </div>
 
-        <div className="group rounded-xl border border-gray-800 bg-linear-to-r from-[#06000e] to-[#100124] p-1 pl-3 transition-all duration-300 hover:translate-x-1 hover:border-[#72fc6580] h-24">
-          <span className="text-[14px] font-bold text-white/70">
-            Gold vs US Dollar
+        {/* Market Information */}
+        <div className="flex min-w-0 flex-col justify-center">
+          <span className="truncate text-[14px] font-bold text-white/80">
+            {market.name}
           </span>
 
-          <span className="block text-[10px] font-bold text-[#00ff6a]">
-            XAUUSD
-          </span>
-        </div>
-
-        <div className="group rounded-xl border border-gray-800 bg-linear-to-r from-[#06000e] to-[#100124] p-1 pl-3 transition-all duration-300 hover:translate-x-1 hover:border-[#72fc6580] h-24">
-          <span className="text-[14px] font-bold text-white/70">
-            Constant Volatility of 75s
+          <span className="text-[12px] font-bold text-[#72fc65]">
+            {market.symbol}
           </span>
 
-          <span className="block text-[10px] font-bold text-[#00ff6a]">
-            V 75s
-          </span>
-        </div>
-
-        <div className="group rounded-xl border border-gray-800 bg-linear-to-r from-[#06000e] to-[#100124] p-1 pl-3 transition-all duration-300 hover:translate-x-1 hover:border-[#72fc6580] h-24">
-          <span className="text-[14px] font-bold text-white/70">
-            Constant Volatility of 50s
-          </span>
-
-          <span className="block text-[10px] font-bold text-[#00ff6a]">
-            V 50s
-          </span>
-        </div>
-
-        <div className="group rounded-xl border border-gray-800 bg-linear-to-r from-[#06000e] to-[#100124] p-1 pl-3 transition-all duration-300 hover:translate-x-1 hover:border-[#72fc6580] h-24">
-          <span className="text-[14px] font-bold text-white/70">
-            Constant Volatility of 25s
-          </span>
-
-          <span className="block text-[10px] font-bold text-[#00ff6a]">
-            V 25s
-          </span>
-        </div>
-
-        <div className="group rounded-xl border border-gray-800 bg-linear-to-r from-[#06000e] to-[#100124] p-1 pl-3 transition-all duration-300 hover:translate-x-1 hover:border-[#72fc6580] h-24">
-          <span className="text-[14px] font-bold text-white/70">
-            Constant Volatility of 15s
-          </span>
-
-          <span className="block text-[10px] font-bold text-[#00ff6a]">
-            V 15s
-          </span>
-        </div>
-
-        <div className="group rounded-xl border border-gray-800 bg-linear-to-r from-[#06000e] to-[#100124] p-1 pl-3 transition-all duration-300 hover:translate-x-1 hover:border-[#72fc6580] h-24">
-          <span className="text-[14px] font-bold text-white/70">
-            Skew Step 5 Up
-          </span>
-
-          <span className="block text-[10px] font-bold text-[#00ff6a]">
-            Skew 5
+          <span className="truncate text-[11px] text-gray-500">
+            {market.description}
           </span>
         </div>
       </div>
+    ))}
+  </div>
+</div>
 
       {/* RULES UI */}
       <div className="group relative flex w-2/5 flex-col overflow-hidden rounded-xl border border-[#72fc6530] bg-[#06000e]/60 p-4 backdrop-blur-md transition-all duration-500 hover:-translate-y-1 hover:border-[#72fc6580]  hover:shadow-2xl hover:shadow-[#72fc6515]">
@@ -426,160 +462,72 @@ Your browser does not support the video tag. </video>
       </div>
 
       {/* QUICK LINKS UI */}
-      <div className="group relative flex w-2/5 flex-col overflow-hidden rounded-xl border border-[#72fc6530] bg-[#06000e]/60 p-4 backdrop-blur-md transition-all duration-500 hover:-translate-y-1 hover:border-[#72fc6580]  hover:shadow-2xl hover:shadow-[#72fc6515]">
-        <div className="absolute -bottom-20 -left-20 h-44 w-44 rounded-full bg-[#72fc6515] blur-3xl transition-all duration-700 group-hover:scale-150" />
+      
 
-        {/* Header */}
-        <div className="relative mb-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#72fc6540] bg-[#72fc6510] text-[#72fc65] transition-all duration-300 group-hover:rotate-6 group-hover:scale-110">
-              <Zap size={18} />
-            </div>
 
-            <div>
-              <h2 className="text-sm font-bold tracking-wide text-white">
-                Quick Access
-              </h2>
-
-              <p className="text-[10px] text-gray-500">
-                Your trading workspace
-              </p>
-            </div>
-          </div>
-
-          <ArrowUpRight
-            size={18}
-            className="text-[#72fc65]/60 transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-          />
-        </div>
-
-        {/* Navigation Cards */}
-        <div className="relative grid grid-cols-2 gap-3">
-          <Link
-            href="/journal"
-            className="group/link relative overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] p-3 transition-all duration-300 hover:-translate-y-1 hover:border-[#72fc6570] hover:bg-[#72fc650d]"
-          >
-            <div className="absolute inset-0 bg-linear-to-br from-[#72fc650d] to-transparent opacity-0 transition-opacity duration-300 group-hover/link:opacity-100" />
-
-            <div className="relative flex flex-col gap-4 h-60">
-              <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center  justify-center rounded-lg bg-[#72fc6510] text-[#72fc65] transition-all duration-300 group-hover/link:rotate-6 group-hover/link:scale-110">
-                  <NotebookPen size={18} />
-                </div>
-
-                <ArrowUpRight
-                  size={15}
-                  className="text-gray-500 transition-all duration-300 group-hover/link:translate-x-1 group-hover/link:-translate-y-1 group-hover/link:text-[#72fc65]"
-                />
-              </div>
-
-              <div>
-                <p className="text-3xl font-bold text-white">Journal</p>
-
-                <p className="mt-1 text-[16px] text-gray-500">
-                  Record your trades
-                </p>
-              </div>
-            </div>
-          </Link>
-
-          <Link
-            href="/trades"
-            className="group/link relative overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] p-3 transition-all duration-300 hover:-translate-y-1 hover:border-[#72fc6570] hover:bg-[#72fc650d]"
-          >
-            <div className="absolute inset-0 bg-linear-to-br from-[#72fc650d] to-transparent opacity-0 transition-opacity duration-300 group-hover/link:opacity-100" />
-
-            <div className="relative flex flex-col gap-4 h-60">
-              <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center  justify-center rounded-lg bg-[#72fc6510] text-[#72fc65] transition-all duration-300 group-hover/link:scale-110">
-                  <ChartNoAxesCombined size={18} />
-                </div>
-
-                <ArrowUpRight
-                  size={15}
-                  className="text-gray-500 transition-all duration-300 group-hover/link:translate-x-1 group-hover/link:-translate-y-1 group-hover/link:text-[#72fc65]"
-                />
-              </div>
-
-              <div>
-                <p className="text-3xl font-bold text-white">Trades</p>
-
-                <p className="mt-1 text-[16px] text-gray-500">
-                  View trade history
-                </p>
-              </div>
-            </div>
-          </Link>
-
-          <Link
-            href="/dashboard"
-            className="group/link relative overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] p-3 transition-all duration-300 hover:-translate-y-1 hover:border-[#72fc6570] hover:bg-[#72fc650d]"
-          >
-            <div className="absolute inset-0 bg-linear-to-br from-[#72fc650d] to-transparent opacity-0 transition-opacity duration-300 group-hover/link:opacity-100" />
-
-            <div className="relative flex flex-col gap-4 h-60">
-              <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center  justify-center rounded-lg bg-[#72fc6510] text-[#72fc65] transition-all duration-300 group-hover/link:scale-110">
-                  <LayoutDashboard size={18} />
-                </div>
-
-                <ArrowUpRight
-                  size={15}
-                  className="text-gray-500 transition-all duration-300 group-hover/link:translate-x-1 group-hover/link:-translate-y-1 group-hover/link:text-[#72fc65]"
-                />
-              </div>
-
-              <div>
-                <p className="text-3xl font-bold text-white">Dashboard</p>
-
-                <p className="mt-1 text-[16px] text-gray-500">
-                  Track performance
-                </p>
-              </div>
-            </div>
-          </Link>
-
-          <Link
-            href="/review"
-            className="group/link relative overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] p-3 transition-all duration-300 hover:-translate-y-1 hover:border-[#72fc6570] hover:bg-[#72fc650d]"
-          >
-            <div className="absolute inset-0 bg-linear-to-br from-[#72fc650d] to-transparent opacity-0 transition-opacity duration-300 group-hover/link:opacity-100" />
-
-            <div className="relative flex flex-col gap-4 h-60">
-              <div className="flex items-center justify-between">
-                <div className="flex h-9 w-9 items-center  justify-center rounded-lg bg-[#72fc6510] text-[#72fc65] transition-all duration-300 group-hover/link:-rotate-6 group-hover/link:scale-110">
-                  <ClipboardCheck size={18} />
-                </div>
-
-                <ArrowUpRight
-                  size={15}
-                  className="text-gray-500 transition-all duration-300 group-hover/link:translate-x-1 group-hover/link:-translate-y-1 group-hover/link:text-[#72fc65]"
-                />
-              </div>
-
-              <div>
-                <p className="text-3xl font-bold text-white">Review</p>
-
-                <p className="mt-1 text-[16px] text-gray-500">
-                  Improve your strategy
-                </p>
-              </div>
-            </div>
-          </Link>
-        </div>
-
-        {/* Motivation */}
-        <div className="relative mt-4 flex items-center gap-2 rounded-lg border border-white/5 bg-black/20 p-3">
-          <TrendingUp
-            size={16}
-            className="animate-pulse text-[#72fc65]"
-          />
-
-          <p className="text-[11px] text-gray-400">
-            Small improvements every day create long-term consistency.
-          </p>
-        </div>
+<div className="grid grid-cols-2 gap-3">
+  {dashboardLinks.map((link) => (
+    <a
+      key={link.href}
+      href={link.href}
+      className="
+        group flex min-w-0 items-center gap-3
+        rounded-xl
+        border border-gray-700/70
+        bg-[#090114ab]
+        backdrop-blur-xl
+        p-3
+        transition-all duration-300 ease-out
+        hover:scale-[1.04]
+        hover:border-pink-500/60
+        hover:bg-slate-900/80
+        hover:shadow-[0_0_28px_rgba(236,72,153,0.35)]
+      "
+    >
+      {/* Logo */}
+      <div
+        className="
+          flex h-27 w-27 shrink-0 items-center justify-center
+          rounded-lg
+          border border-gray-700/60
+          bg-slate-950/80
+          backdrop-blur-lg
+          transition-all duration-300
+          group-hover:border-pink-500/50
+          group-hover:bg-slate-900/90
+        "
+      >
+        <img
+          src={link.logo}
+          alt={link.name}
+          className="
+            h-19 w-19 object-contain
+            transition-transform duration-300
+            group-hover:scale-110
+          "
+        />
       </div>
+
+      {/* Link Information */}
+      <div className="flex min-w-0 flex-col">
+        <span
+          className="
+            truncate text-xl font-bold text-white/80
+            transition-colors duration-300
+            group-hover:text-pink-400
+          "
+        >
+          {link.name}
+        </span>
+
+        <span className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-slate-400">
+          {link.description}
+        </span>
+      </div>
+    </a>
+  ))}
+</div>
+
     </div>
   </div>
 </main>
